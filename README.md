@@ -9,6 +9,7 @@
 | [`docs/V1-current.md`](docs/V1-current.md) | **第一版**：实际安装的环境（无 brew 的便携 Node/ffmpeg）、skill 安装、bili-dl、逐步命令与参数、批处理编排、8 集实测表、已知问题 |
 | [`docs/V2-improved.md`](docs/V2-improved.md) | **第二版**：线程调优、全局校对队列、音频 copy、下载加速、VideoToolbox 可选开关、CoreML/NPU 实测结论、验收清单 |
 | [`docs/V2-verification-daxuewuli.md`](docs/V2-verification-daxuewuli.md) | **V2 整批实战验证**：大学物理 9 集 / 5h03m / 45 块校对的完整数据、时间线、监测指标与踩坑 |
+| [`docs/V3-optimization.md`](docs/V3-optimization.md) | **V3 共同优化与公平基准方案**：Mac M4 + Linux Ultra 7 255HX 的 ASR 进程/线程配置、硬字幕 workers×x264 线程矩阵、跨平台同口径测量协议、V3 脚本规格与验收目标 |
 | [`docs/retrospective.md`](docs/retrospective.md) | **V1 项目复盘**：时间账、CPU/电源监测数据、GPU/NPU/VideoToolbox 对照实验数据、瓶颈排序 |
 | [`docs/raw-v2-research.md`](docs/raw-v2-research.md) | V2 调研原始记录（ORT profile、bench 脚本、证据文件路径、官方文档引用） |
 
