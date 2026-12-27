@@ -1,0 +1,15 @@
+# 运行时依赖与模型（体积大，不进 git）
+skill/models/
+skill/node_modules/
+
+# 产物与中间文件
+*.mp4
+*.wav
+output/
+工作文件/
+监测记录/
+*.log
+
+# 系统
+.DS_Store
+node_modules/

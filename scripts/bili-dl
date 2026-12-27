@@ -1,0 +1,91 @@
+#!/bin/bash
+# bili-dl: 下载 B 站视频（1080p、优先 H.264）到 ~/Documents/视频字幕/下载/<合集名>/
+# 用法：bili-dl <B站链接> [更多链接...]
+# 环境变量：BILI_DL_DIR（下载根目录）、BILI_DL_BROWSER（默认 edge）
+set -uo pipefail
+
+export PATH="$HOME/.local/bin:$PATH"
+YTDLP="$HOME/.local/bin/yt-dlp"
+NODE="$HOME/.local/bin/node"
+FFPROBE="$HOME/.local/bin/ffprobe"
+BASE="${BILI_DL_DIR:-$HOME/Documents/视频字幕/下载}"
+BROWSER="${BILI_DL_BROWSER:-edge}"
+COOKIE_ARGS=(--cookies-from-browser "$BROWSER")
+
+if [ $# -lt 1 ]; then
+  echo "用法: bili-dl <B站链接> [更多链接...]"
+  echo "  下载到: $BASE/<合集名>/"
+  echo "  清晰度: 1080p 优先 H.264，自动合并为 mp4"
+  exit 1
+fi
+
+for bin in "$YTDLP" "$NODE" "$FFPROBE"; do
+  [ -x "$bin" ] || { echo "缺少依赖: $bin" >&2; exit 1; }
+done
+mkdir -p "$BASE"
+
+# 用 node 从 JSON 里取字段：$1=json $2=js 表达式（变量 j）
+json_get() {
+  printf '%s' "$1" | "$NODE" -e '
+    let s=""; process.stdin.on("data",d=>s+=d).on("end",()=>{
+      try { const j=JSON.parse(s); console.log(eval(process.argv[1])); }
+      catch(e){ console.log(""); }
+    });' "$2"
+}
+
+sanitize() {
+  printf '%s' "$1" | tr '/\\:*?"<>|' '________' | tr -d '\r\n' | sed 's/[[:space:]]*$//' | cut -c1-80
+}
+
+rc=0
+for url in "$@"; do
+  echo "==> 解析: $url"
+  meta=$("$YTDLP" "${COOKIE_ARGS[@]}" --flat-playlist --dump-single-json --no-warnings "$url" 2>/tmp/bili-dl-err.$$)
+  if [ -z "$meta" ]; then
+    echo "解析失败:" >&2; cat /tmp/bili-dl-err.$$ >&2; rm -f /tmp/bili-dl-err.$$; rc=1; continue
+  fi
+  rm -f /tmp/bili-dl-err.$$
+
+  is_pl=$(json_get "$meta" 'j._type==="playlist"?"1":"0"')
+  name=$(json_get "$meta" 'j.playlist_title || j.title || "未命名"')
+  count=$(json_get "$meta" 'j._type==="playlist" ? ((j.entries&&j.entries.length)||j.playlist_count||0) : 1')
+  name=$(sanitize "$name"); [ -n "$name" ] || name="未命名"
+  dir="$BASE/$name"
+  mkdir -p "$dir"
+
+  if [ "$is_pl" = "1" ]; then
+    tmpl="$dir/%(playlist_index)02d_%(title)s.%(ext)s"
+  else
+    tmpl="$dir/%(title)s.%(ext)s"
+  fi
+
+  echo "==> [$name] 共 ${count} 个视频 → $dir"
+  "$YTDLP" "${COOKIE_ARGS[@]}" \
+    -f "bv*[height<=1080]+ba/b[height<=1080]/b" \
+    -S "res:1080,vcodec:avc1,acodec:aac" \
+    --merge-output-format mp4 \
+    --no-warnings --newline \
+    -o "$tmpl" "$url"
+  if [ $? -ne 0 ]; then echo "下载出错: $url" >&2; rc=1; continue; fi
+
+  # 生成/刷新 index.md
+  {
+    echo "# $name"
+    echo
+    echo "- 来源: $url"
+    echo "- 更新时间: $(date '+%Y-%m-%d %H:%M')"
+    echo
+    echo "| 文件 | 时长 | 大小 |"
+    echo "|---|---|---|"
+    for f in "$dir"/*.mp4; do
+      [ -e "$f" ] || continue
+      base=$(basename "$f")
+      dur=$("$FFPROBE" -v error -show_entries format=duration -of csv=p=0 "$f" 2>/dev/null | awk '{printf "%d:%02d", $1/60, $1%60}')
+      size=$(du -h "$f" | awk '{print $1}')
+      echo "| $base | $dur | $size |"
+    done
+  } > "$dir/index.md"
+  echo "==> 完成，索引已更新: $dir/index.md"
+done
+
+exit $rc

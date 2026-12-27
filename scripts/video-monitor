@@ -1,0 +1,119 @@
+#!/bin/bash
+# video-monitor — 长期资源监测（视频转写/字幕/烧录等批量任务）
+# 首次初始化后一直可用，以后任何视频批次都可以 start / mark / stop / report。
+# 日志目录: ~/Documents/视频字幕/监测记录/
+set -u
+DIR="$HOME/Documents/视频字幕/监测记录"
+STATE="$HOME/.local/state/video-monitor"
+PIDFILE="$STATE/monitor.pid"
+LOGFILE="$STATE/monitor.log"
+mkdir -p "$DIR" "$STATE"
+
+cmd="${1:-status}"
+
+case "$cmd" in
+  start)
+    label="${2:-}"
+    if [ -f "$PIDFILE" ] && kill -0 "$(cat "$PIDFILE" 2>/dev/null)" 2>/dev/null; then
+      echo "已在运行 (pid $(cat "$PIDFILE")) 日志: $(cat "$LOGFILE")"
+      exit 0
+    fi
+    ts=$(date +%Y%m%d-%H%M%S)
+    log="$DIR/${ts}${label:+_$label}.log"
+    {
+      echo "# 视频处理资源监测  开始: $(date '+%Y-%m-%d %H:%M:%S')  标签: ${label:-无}"
+      echo "# 硬件: $(sysctl -n machdep.cpu.brand_string) $(sysctl -n hw.ncpu)核 ($(sysctl -n hw.perflevel0.physicalcpu 2>/dev/null || echo ?)性能核+$(sysctl -n hw.perflevel1.physicalcpu 2>/dev/null || echo ?)能效核)"
+      echo "# 时间 | load(1m 5m 15m) | CPU限速 | 电源/电量 | 内存 | 占CPU前3进程"
+    } >> "$log"
+    echo "$log" > "$LOGFILE"
+    nohup "$0" _loop "$log" </dev/null >/dev/null 2>&1 &
+    echo $! > "$PIDFILE"
+    echo "已启动监测 pid $! 日志: $log"
+    ;;
+  _loop)
+    log="$2"
+    while true; do
+      ts=$(date "+%H:%M:%S")
+      load=$(uptime | sed 's/.*load averages: //')
+      limit=$(pmset -g therm | awk -F= '/CPU_Speed_Limit/{gsub(/ /,"",$2); print $2}')
+      [ -z "$limit" ] && limit="100"
+      src=$(pmset -g batt | head -1 | sed "s/.*'\(.*\)'.*/\1/")
+      battpct=$(pmset -g batt | head -2 | tail -1 | grep -o '[0-9]*%' | head -1)
+      mem=$(top -l 1 -n 0 | awk '/PhysMem/{print $2" used, "$6" unused"}')
+      top3=$(ps -Ao pcpu,comm | sort -rn | head -3 | awk '{n=$2; sub(/.*\//,"",n); printf "%s %s%%; ", n, $1}')
+      echo "$ts | load $load | 限速 ${limit}% | 电源 ${src:-?} 电量 ${battpct:-?} | $mem | $top3" >> "$log"
+      sleep 10
+    done
+    ;;
+  mark)
+    shift
+    if [ -f "$LOGFILE" ]; then echo "$(date '+%H:%M:%S') | >>> $*" >> "$(cat "$LOGFILE")"; else echo "监测未启动"; fi
+    ;;
+  stop)
+    if [ -f "$PIDFILE" ] && kill -0 "$(cat "$PIDFILE" 2>/dev/null)" 2>/dev/null; then
+      pid=$(cat "$PIDFILE"); kill "$pid" 2>/dev/null
+      log=$(cat "$LOGFILE")
+      echo "$(date '+%H:%M:%S') | # 监测停止 $(date '+%Y-%m-%d %H:%M:%S')" >> "$log"
+      rm -f "$PIDFILE"
+      echo "已停止 (pid $pid)。日志: $log  行数: $(wc -l < "$log")"
+      echo "查看统计: video-monitor report"
+    else
+      echo "未在运行。最近日志: $(cat "$LOGFILE" 2>/dev/null || echo 无)"
+    fi
+    ;;
+  status)
+    if [ -f "$PIDFILE" ] && kill -0 "$(cat "$PIDFILE" 2>/dev/null)" 2>/dev/null; then
+      echo "运行中 pid $(cat "$PIDFILE")  日志: $(cat "$LOGFILE")  采样: $(( $(wc -l < "$(cat "$LOGFILE")") - 3 ))"
+      tail -3 "$(cat "$LOGFILE")"
+    else
+      echo "未运行。最近日志: $(cat "$LOGFILE" 2>/dev/null || echo 无)"
+    fi
+    ;;
+  latest)
+    cat "$LOGFILE" 2>/dev/null || ls -t "$DIR"/*.log 2>/dev/null | head -1
+    ;;
+  report)
+    log="${2:-$(cat "$LOGFILE" 2>/dev/null)}"
+    [ -z "${log:-}" ] && log=$(ls -t "$DIR"/*.log 2>/dev/null | head -1)
+    [ -f "$log" ] || { echo "没有日志"; exit 1; }
+    echo "日志: $log"
+    awk -F'|' '
+    function trim(s) { gsub(/^[ \t]+|[ \t]+$/, "", s); return s }
+    function pct(text, name,    i, seg, a, v) {
+      i = index(text, name " "); if (i == 0) return -1
+      seg = substr(text, i + length(name) + 1); split(seg, a, " "); v = a[1]
+      gsub(/[^0-9.]/, "", v); return v + 0
+    }
+    BEGIN { split("ffmpeg node mediaanalysisd", names, " ") }
+    {
+      t = trim($1); if (t ~ /^#/ || $0 ~ />>>/) next
+      ld = trim($2); if (ld !~ /^load /) next
+      n++; split(ld, a, " "); l1 = a[2] + 0; l5 = a[3] + 0; l15 = a[4] + 0
+      if (n == 1 || l1 < mn) mn = l1; if (n == 1 || l1 > mx) mx = l1
+      s1 += l1; s5 += l5; s15 += l15
+      limtxt = trim($3); gsub(/[^0-9]/, "", limtxt)
+      if (limtxt != "") {
+        lim = limtxt + 0
+        if (minlim == "" || lim < minlim) minlim = lim
+        if (lim < 100) thr++
+      }
+      pr = trim($6)
+      for (k = 1; k <= 3; k++) {
+        v = pct(pr, names[k])
+        if (v >= 0) { cnt[k]++; sum[k] += v; if (v > pmax[k]) pmax[k] = v }
+      }
+    }
+    END {
+      if (!n) { print "无有效采样"; exit }
+      printf "采样 %d 次 | load1m: min %.2f / avg %.2f / max %.2f | load5m avg %.2f | load15m avg %.2f\n", n, mn, s1/n, mx, s5/n, s15/n
+      printf "限速<100%% 采样 %d 次 | 最低限速 %s%%\n", thr + 0, (minlim == "" ? "?" : minlim)
+      for (k = 1; k <= 3; k++) {
+        if (cnt[k]) printf "%-15s 出现 %d 次 | avg %.1f%% | max %.1f%%\n", names[k], cnt[k], sum[k]/cnt[k], pmax[k]
+        else printf "%-15s 出现 0 次\n", names[k]
+      }
+    }' "$log"
+    ;;
+  *)
+    echo "用法: video-monitor start [标签] | stop | status | mark <文字> | report [日志文件] | latest"
+    ;;
+esac

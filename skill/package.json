@@ -1,0 +1,9 @@
+{
+  "name": "lecture-video-subtitles-skill",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lecture video subtitles + notes pipeline skill (macOS/Linux)",
+  "dependencies": {
+    "sherpa-onnx-node": "1.13.8"
+  }
+}
