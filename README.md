@@ -111,3 +111,7 @@ lecture-video-pipeline/
 
 - `skill/` 来自随附的 `lecture-video-subtitles-skill.tar.gz`，本仓库仅整理去除 `models/` 与 `node_modules/` 后随仓库分发；若原作者另有许可要求，以其为准。
 - 其余脚本（`bili-dl`、`video-monitor`、`finish_episode.sh`、`validate_fixed.js`、`scripts/v2/*`）与文档为本次运行整理。
+
+## Linux 性能基准
+
+在 Linux 上复现同批视频并采集 V1/V2 耗时，见 [LINUX-BENCHMARK.md](./LINUX-BENCHMARK.md)，一键脚本为 `scripts/benchmark-linux.sh <视频目录> <输出目录>`。
