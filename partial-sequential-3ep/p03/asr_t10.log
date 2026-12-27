@@ -1,0 +1,41 @@
+sherpa-onnx-node 1.13.8 [/home/cr72403/文档/默认项目/lecture-video-pipeline/skill/package.json]
+models: /home/cr72403/文档/默认项目/lecture-video-pipeline/skill/models
+vad 1.1min
+seg 20 @ 2.0min (2s)
+vad 2.1min
+vad 3.2min
+seg 40 @ 4.0min (3s)
+vad 4.3min
+vad 5.3min
+seg 60 @ 5.7min (5s)
+vad 6.4min
+vad 7.5min
+seg 80 @ 7.5min (6s)
+vad 8.5min
+vad 9.6min
+seg 100 @ 10.1min (8s)
+vad 10.7min
+vad 11.7min
+seg 120 @ 12.3min (10s)
+/shared/sherpa-onnx/csrc/circular-buffer.cc:Push:107 Overflow! n: 512, size: 319904, n+size: 320416, capacity: 320000. Increase capacity to: 640000. (Original data is copied. No data loss!)
+vad 12.8min
+vad 13.9min
+seg 140 @ 14.7min (12s)
+vad 14.9min
+vad 16.0min
+vad 17.1min
+seg 160 @ 17.0min (13s)
+vad 18.1min
+vad 19.2min
+vad 20.3min
+seg 180 @ 20.1min (16s)
+vad 21.3min
+vad 22.4min
+vad 23.5min
+seg 200 @ 23.6min (18s)
+vad 24.5min
+vad 25.6min
+seg 220 @ 26.4min (20s)
+vad 26.7min
+vad 27.7min
+done: 235 segs, speech 26.3min, wall 22s

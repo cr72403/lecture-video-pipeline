@@ -1,0 +1,8 @@
+stage,episodes,threads,workers,wall_s,total_video_s,xRT,cpu_user_s_sum,cpu_sys_s_sum,avg_eff_cores,t0_epoch,t1_epoch,note
+audio_extract,8,,1,6.691,15944.638,2383.14,13.97,3.47,2.61,1798384706.009,1798384712.699,sequential; ffmpeg 16k mono pcm_s16le
+asr_v1,8,7,2,120.297,15944.638,132.54,2245.34,5.57,18.71,1798384712.7,1798384832.997,"THREADS=7, workers=2"
+asr_v2,8,4,3,108.403,15944.638,147.09,1971.47,2.95,18.21,1798384832.997,1798384941.4,"THREADS=4, workers=3"
+build_srt,8,,1,0.562,15944.638,28387.09,0.43,0.04,0.84,1798384941.4,1798384941.962,sequential
+prep_ass,8,,1,1.02,15944.638,15634.29,0.41,0.03,0.43,1798384941.962,1798384942.982,chunks+fixed copy + make_final.mjs -> .ass
+burn_v1,8,,4,844.921,15944.638,18.87,14349.86,318.84,17.36,1798384942.982,1798385787.903,4 concurrent ffmpeg; libx264 veryfast crf21; audio=aac 160k
+burn_v2,8,,4,925.288,15944.638,17.23,15070.95,316.9,16.63,1798385787.903,1798386713.191,4 concurrent ffmpeg; libx264 veryfast crf21; audio=copy

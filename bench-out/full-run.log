@@ -1,0 +1,8 @@
+[stage] audio_extract: wall=6.69s video=15945s xRT=2383.14 avg_eff_cores=2.61 workers=1
+[stage] asr_v1: wall=120.30s video=15945s xRT=132.54 avg_eff_cores=18.71 workers=2
+[stage] asr_v2: wall=108.40s video=15945s xRT=147.09 avg_eff_cores=18.21 workers=3
+[stage] build_srt: wall=0.56s video=15945s xRT=28387.09 avg_eff_cores=0.84 workers=1
+[stage] prep_ass: wall=1.02s video=15945s xRT=15634.29 avg_eff_cores=0.43 workers=1
+[stage] burn_v1: wall=844.92s video=15945s xRT=18.87 avg_eff_cores=17.36 workers=4
+[stage] burn_v2: wall=925.29s video=15945s xRT=17.23 avg_eff_cores=16.63 workers=4
+ALL DONE: total_stage_wall=2007.2s total_video=15944.6s overall_xRT=7.9x

@@ -1,0 +1,4 @@
+episode,duration_s,audio_wall_s,audio_user_s,audio_sys_s,asr_v1_wall_s,asr_v1_user_s,asr_v1_sys_s,asr_v1_xRT,asr_v2_wall_s,asr_v2_user_s,asr_v2_sys_s,asr_v2_xRT,build_wall_s,burn_v1_wall_s,burn_v1_user_s,burn_v1_sys_s,burn_v2_wall_s,burn_v2_user_s,burn_v2_sys_s,hard_v1_MB,hard_v2_MB,hard_audio_v1,hard_audio_v2,note
+p01,2312.967166,0.98,2.05,0.50,30.14,378.98,1.78,76.7,33.59,230.34,0.47,68.9,0.07,162.01,1058.10,23.73,159.69,978.29,22.92,83.71,65.55,aac,aac,OK
+p02,2114.180748,0.89,1.84,0.48,27.73,348.06,1.80,76.2,30.93,211.83,0.42,68.4,0.07,147.42,964.11,21.68,151.95,918.58,20.92,75.54,59.12,aac,aac,OK
+p03,1718.976349,0.71,1.46,0.40,22.74,284.23,1.36,75.6,25.85,176.16,0.39,66.5,0.08,125.93,811.90,17.77,120.53,735.67,16.80,61.85,48.45,aac,aac,OK

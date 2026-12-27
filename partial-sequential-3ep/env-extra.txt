@@ -1,0 +1,34 @@
+Linux benchmark: extra environment notes (captured 2026-12-27 22:50 +08:00)
+=============================================================================
+CPU: Intel(R) Core(TM) Ultra 7 255HX (family 6, model 198, stepping 2)
+CPU topology: 20 logical CPUs, 20 unique physical cores, 1 thread/core, 1 socket, no SMT
+CPU max freq: 5300 MHz reported (scaling_max_freq 5100000 kHz), min 800 MHz
+bogoMIPS: 5760.00
+Virtualization: none (bare metal)
+L3 cache: 30 MiB, L2: 36 MiB (11 instances), L1d 704 KiB (18), L1i 1.1 MiB (18)
+NUMA: 1 node, CPUs 0-19
+Memory: 15,253,860 kB total (~14.0 GiB visible), Swap 8,388,604 kB
+OS: Ubuntu 26.04.1 LTS
+Kernel: Linux 7.0.0-48-generic #48-Ubuntu SMP PREEMPT_DYNAMIC x86_64
+Node: v22.22.1 (system /usr/bin/node), npm 9.2.0
+ffmpeg: ffmpeg version 8.0.1-3ubuntu2 (built with gcc 15.2.0), configured with --enable-libass --enable-libx264
+ffprobe: 8.0.1-3ubuntu2
+sherpa-onnx-node: 1.13.8
+ASR model files (sha256 verified against setup.sh):
+  model.int8.onnx 239,233,841 B sha256 c71f0ce00bec95b07744e116345e33d8cbbe08cef896382cf907bf4b51a2cd51
+  tokens.txt 315,894 B sha256 f449eb28dc567533d7fa59be34e2abca8784f771850c78a47fb731a31429a1dc
+  silero_vad.onnx 1,807,522 B sha256 a35ebf52fd3ce5f1469b2a36158dba761bc47b973ea3382b3186ca15b1f5af28
+Power: ADP0 mains online=1; BAT0 capacity=76%, status=Not charging; USB-C sources offline
+CPU governor before benchmark: powersave on all 20 CPUs
+CPU governor during benchmark: performance on all 20 CPUs (temporary; restored to powersave after run)
+energy_performance_preference: performance on cpu0 (unchanged)
+platform_profile: custom (choices: low-power balanced performance max-power custom; unchanged)
+intel_pstate: active, no_turbo=0
+Idle package temperature (before run): ~60 C (coretemp-isa-0000 Package id 0), NVMe ~28 C
+Background load (not stopped, kept <1 core of 20):
+  uuremote-server (UU remote desktop) screen capture ffmpeg: rawvideo 2560x1600@30 -> hevc_nvenc (~17% of one core) + audio ffmpeg (~2%)
+  gnome-shell /usr/bin/resources (~6-8% of one core)
+  openwrt qemu-system-x86_64 VM (~1.6% of one core, 2 vCPUs, idle)
+Git repo: https://github.com/cr72403/lecture-video-pipeline @ b8502f486aafaf2e742a492133b2351a390dd0e0 (docs: 添加 Linux 性能基准指南与 benchmark-linux.sh)
+Videos: re-downloaded from Bilibili BV1J81hBPER4 with yt-dlp 2026.11.23 (Edge cookies), format bv*[height<=1080]+ba, -S res:1080,vcodec:avc1,acodec:aac. 8 files, 495 MB total, all 1620x1080@30 H.264 + AAC. Not copied from the Mac originals; metadata (duration/resolution/codec) matches the baseline. p03 byte size (55,967,318 B) matches an existing local H.264 copy. See videos/gaoshu-v1/metadata.tsv for sha256.
+Cold-start note: the standard scripts/benchmark-linux.sh runs each item once per episode (each ASR is a fresh node process; model files are in page cache after p01). Numbers are therefore cold-process-inclusive, not best-of-two.

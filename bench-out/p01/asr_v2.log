@@ -1,0 +1,56 @@
+sherpa-onnx-node 1.13.8 [/home/cr72403/文档/默认项目/lecture-video-pipeline/skill/package.json]
+models: /home/cr72403/文档/默认项目/lecture-video-pipeline/skill/models
+vad 1.1min
+seg 20 @ 1.9min (2s)
+vad 2.1min
+vad 3.2min
+vad 4.3min
+seg 40 @ 4.4min (5s)
+vad 5.3min
+vad 6.4min
+seg 60 @ 6.4min (8s)
+vad 7.5min
+seg 80 @ 7.6min (9s)
+vad 8.5min
+vad 9.6min
+vad 10.7min
+seg 100 @ 10.5min (13s)
+vad 11.7min
+vad 12.8min
+seg 120 @ 13.0min (15s)
+vad 13.9min
+seg 140 @ 14.8min (18s)
+vad 14.9min
+vad 16.0min
+vad 17.1min
+seg 160 @ 17.2min (21s)
+vad 18.1min
+vad 19.2min
+seg 180 @ 20.0min (24s)
+vad 20.3min
+vad 21.3min
+seg 200 @ 22.1min (26s)
+vad 22.4min
+vad 23.5min
+seg 220 @ 24.1min (29s)
+vad 24.5min
+vad 25.6min
+seg 240 @ 26.4min (31s)
+vad 26.7min
+vad 27.7min
+seg 260 @ 28.6min (33s)
+vad 28.8min
+vad 29.9min
+seg 280 @ 30.8min (36s)
+vad 30.9min
+vad 32.0min
+vad 33.1min
+seg 300 @ 33.3min (39s)
+vad 34.1min
+vad 35.2min
+seg 320 @ 35.3min (42s)
+vad 36.3min
+seg 340 @ 37.3min (44s)
+vad 37.3min
+vad 38.4min
+done: 351 segs, speech 34.7min, wall 45s

@@ -1,0 +1,18 @@
+环境信息 -> /home/cr72403/文档/默认项目/bench-out/env.txt
+date=2026-12-27T22:51:15+08:00
+host=cr72403-Legion-Y7000-IAX10
+uname=Linux cr72403-Legion-Y7000-IAX10 7.0.0-48-generic #48-Ubuntu SMP PREEMPT_DYNAMIC Wed Dec  2 13:12:37 UTC 2026 x86_64 GNU/Linux
+cpu=Intel(R) Core(TM) Ultra 7 255HX
+nproc=20
+mem=14.5 GiB
+node=v22.22.1
+ffmpeg=ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers
+V1_THREADS=10
+V2_THREADS=4
+==================== p01.mp4 ====================
+OK p01.mp4 duration=2312.967166s asr_v1=30.14s(76.7x) asr_v2=33.59s(68.9x) burn_v1=162.01s burn_v2=159.69s
+==================== p02.mp4 ====================
+OK p02.mp4 duration=2114.180748s asr_v1=27.73s(76.2x) asr_v2=30.93s(68.4x) burn_v1=147.42s burn_v2=151.95s
+==================== p03.mp4 ====================
+OK p03.mp4 duration=1718.976349s asr_v1=22.74s(75.6x) asr_v2=25.85s(66.5x) burn_v1=125.93s burn_v2=120.53s
+==================== p04.mp4 ====================

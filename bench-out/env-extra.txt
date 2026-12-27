@@ -1,0 +1,53 @@
+Linux full-core benchmark: extra environment notes (captured 2026-12-27 22:50 +08:00, updated for full-core run)
+==============================================================================================================
+CPU: Intel(R) Core(TM) Ultra 7 255HX (family 6, model 198, stepping 2)
+CPU topology: 20 logical CPUs, 20 unique physical cores, 1 thread/core, 1 socket, no SMT
+CPU max freq: 5300 MHz reported (scaling_max_freq 5100000 kHz), min 800 MHz
+bogoMIPS: 5760.00
+Virtualization: none (bare metal)
+L3 cache: 30 MiB, L2: 36 MiB (11 instances), L1d 704 KiB (18), L1i 1.1 MiB (18)
+NUMA: 1 node, CPUs 0-19
+Memory: 15,253,860 kB total (~14.0 GiB visible), Swap 8,388,604 kB
+OS: Ubuntu 26.04.1 LTS
+Kernel: Linux 7.0.0-48-generic #48-Ubuntu SMP PREEMPT_DYNAMIC x86_64
+Node: v22.22.1 (system /usr/bin/node), npm 9.2.0
+ffmpeg: ffmpeg version 8.0.1-3ubuntu2 (built with gcc 15.2.0), configured with --enable-libass --enable-libx264
+ffprobe: 8.0.1-3ubuntu2
+sherpa-onnx-node: 1.13.8
+ASR model files (sha256 verified against setup.sh):
+  model.int8.onnx 239,233,841 B sha256 c71f0ce00bec95b07744e116345e33d8cbbe08cef896382cf907bf4b51a2cd51
+  tokens.txt 315,894 B sha256 f449eb28dc567533d7fa59be34e2abca8784f771850c78a47fb731a31429a1dc
+  silero_vad.onnx 1,807,522 B sha256 a35ebf52fd3ce5f1469b2a36158dba761bc47b973ea3382b3186ca15b1f5af28
+
+Power / thermal controls:
+  Custom service /etc/systemd/system/lenovo-wmi-cpu-power.service -> /usr/local/sbin/lenovo-wmi-cpu-power 110 168
+  PL1=110 W, PL2=168 W (already the maximum allowed by firmware WMI; not lowered for the benchmark)
+  platform_profile: custom (choices: low-power balanced performance max-power custom; unchanged)
+  intel_pstate: active, no_turbo=0, max_perf_pct=100
+  CPU governor: manually set to performance on all 20 CPUs for the whole full-core run; restored to powersave after completion
+  Idle package temperature (before run): ~60 C (coretemp Package id 0), NVMe ~28 C; fans idle ~3000 RPM (min 1800, max 5400)
+  Adaptive fan curve left unchanged.
+
+Background load (not stopped, kept <1 core of 20):
+  uuremote-server (UU remote desktop) screen capture ffmpeg: rawvideo 2560x1600@30 -> hevc_nvenc (~17% of one core) + audio ffmpeg (~2%)
+  gnome-shell /usr/bin/resources (~6-8% of one core)
+  openwrt qemu-system-x86_64 VM (~1.6% of one core, 2 vCPUs, idle)
+
+Git repo: https://github.com/cr72403/lecture-video-pipeline @ b8502f486aafaf2e742a492133b2351a390dd0e0
+Videos: re-downloaded from Bilibili BV1J81hBPER4 with yt-dlp 2026.11.23 (Edge cookies), format bv*[height<=1080]+ba, -S res:1080,vcodec:avc1,acodec:aac. 8 files, 495 MB total, all 1620x1080@30 H.264 + AAC. Not copied from the Mac originals; metadata matches the baseline. p03 byte size matches an existing local H.264 copy. See videos/gaoshu-v1/metadata.tsv for sha256.
+
+Full-core benchmark design (replaces the sequential official script schedule; same models/params per item):
+  - Orchestrator: bench-out/benchmark_full.py (same commands as scripts/benchmark-linux.sh; stages run sequentially, jobs inside a stage run concurrently).
+  - Audio extraction: sequential ffmpeg -vn -ac 1 -ar 16000 -c:a pcm_s16le.
+  - V1 ASR: 2 concurrent processes x THREADS=7 (p08 pilot: aggregate 115.3x, ~18.0 effective cores).
+  - V2 ASR: 3 concurrent processes x THREADS=4 (p08 pilot: aggregate 128.1x, ~18.2 effective cores).
+  - build_srt / chunks / fixed / make_final: sequential (short).
+  - V1 burn: 4 concurrent ffmpeg, audio aac 160k; V2 burn: 4 concurrent ffmpeg, audio copy. LPT order (longest episodes first).
+  - Per-job times measured with /usr/bin/time (wall/user/sys/rss); concurrency wall measured by orchestrator.
+  - 1 s monitor: /proc/loadavg, /proc/stat CPU busy%, avg scaling_cur_freq, coretemp Package id 0, lenovo_wmi_other fan1/fan2 -> bench-out/monitor.csv.
+  - Pilot evidence: bench-out/asr-pilot-summary.txt. Partial sequential official run (p01-p03) archived in bench-out-seq-partial-3ep (not used for the final full-load comparison).
+
+Fairness notes:
+  - Mac baseline is Apple M4 10-core (4P+6E) at full load (load1 avg 10.45, ffmpeg ~723% CPU). Linux side is 20-core Ultra 7 255HX at full-core scheduling; same video files/metadata, same model files (sha256 verified), same SEG=18, same VAD, same x264 params.
+  - The Linux full-core configs use more parallel workers than the Mac M4 V1/V2 configs because there are twice as many physical cores; this is an intentional "full CPU" comparison requested by the user.
+  - Mac V2 reference numbers (2 proc x T=4 on 9 different videos) are not same-workload; the clean comparison is Linux V1 vs Linux V2 and Linux V1 vs Mac V1.
