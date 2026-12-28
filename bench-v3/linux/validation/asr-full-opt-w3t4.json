@@ -1,0 +1,106 @@
+{
+  "label": "opt-w3t4",
+  "workers": 3,
+  "threads": 4,
+  "runs": 2,
+  "consistency": {
+    "r2_vs_r1": {
+      "same": true,
+      "diff_episodes": []
+    }
+  },
+  "episodes": {
+    "p01": {
+      "duration_s": 2312.967
+    },
+    "p04": {
+      "duration_s": 2177.037
+    },
+    "p05": {
+      "duration_s": 2160.18
+    },
+    "p07": {
+      "duration_s": 2156.186
+    },
+    "p02": {
+      "duration_s": 2114.181
+    },
+    "p06": {
+      "duration_s": 1877.267
+    },
+    "p03": {
+      "duration_s": 1718.976
+    },
+    "p08": {
+      "duration_s": 1427.844
+    }
+  },
+  "rows": [
+    {
+      "label": "opt-w3t4",
+      "run": 1,
+      "workers": 3,
+      "threads": 4,
+      "episodes_count": 8,
+      "duration_s": 15944.638,
+      "wall_s": 107.28,
+      "user_s": 1939.838,
+      "sys_s": 2.828,
+      "cpu_s": 1942.666,
+      "maxrss_kb": 791804,
+      "effective_cores": 18.11,
+      "xRT": 148.63,
+      "xRT_per_core": 8.207,
+      "segments_total": 2379,
+      "text_signature": "0df2a9f93172b176",
+      "ok": true,
+      "notes": "job_walls=p05:41.909;p04:42.391;p01:46.19;p02:40.365;p07:41.641;p06:37.462;p08:22.253;p03:24.523",
+      "run_dir": "bench-v3/linux/asr-full/opt-w3t4/run1",
+      "samples": 106,
+      "peak_load1": 18.3,
+      "peak_load5": 13.3,
+      "avg_busy_pct": 91.8,
+      "max_busy_pct": 100.0,
+      "avg_freq_mhz": 3635.8,
+      "max_freq_mhz": 4078.0,
+      "avg_pkg_temp_c": 76.8,
+      "max_pkg_temp_c": 83.0,
+      "max_temp_c": 84.0,
+      "max_fan1_rpm": 4000.0,
+      "max_fan2_rpm": 4000.0
+    },
+    {
+      "label": "opt-w3t4",
+      "run": 2,
+      "workers": 3,
+      "threads": 4,
+      "episodes_count": 8,
+      "duration_s": 15944.638,
+      "wall_s": 107.751,
+      "user_s": 1964.015,
+      "sys_s": 2.807,
+      "cpu_s": 1966.822,
+      "maxrss_kb": 791356,
+      "effective_cores": 18.25,
+      "xRT": 147.98,
+      "xRT_per_core": 8.108,
+      "segments_total": 2379,
+      "text_signature": "0df2a9f93172b176",
+      "ok": true,
+      "notes": "job_walls=p05:42.309;p04:42.926;p01:43.851;p06:37.904;p02:40.281;p07:42.833;p08:23.427;p03:25.995",
+      "run_dir": "bench-v3/linux/asr-full/opt-w3t4/run2",
+      "samples": 106,
+      "peak_load1": 20.6,
+      "peak_load5": 15.3,
+      "avg_busy_pct": 92.5,
+      "max_busy_pct": 100.0,
+      "avg_freq_mhz": 3623.8,
+      "max_freq_mhz": 4137.0,
+      "avg_pkg_temp_c": 78.0,
+      "max_pkg_temp_c": 84.0,
+      "max_temp_c": 86.0,
+      "max_fan1_rpm": 4000.0,
+      "max_fan2_rpm": 4000.0
+    }
+  ]
+}

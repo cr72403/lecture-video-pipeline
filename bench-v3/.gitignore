@@ -1,0 +1,7 @@
+# 大体积/可再生产物：完整视频、缓存 WAV、试点片段输出与逐集运行目录不入库
+linux/cache/
+linux/pilot/asr/
+linux/pilot/burn/
+linux/pilot/quality/
+linux/burn-full/
+linux/asr-full/

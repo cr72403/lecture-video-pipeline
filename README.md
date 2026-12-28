@@ -10,6 +10,9 @@
 | [`docs/V2-improved.md`](docs/V2-improved.md) | **第二版**：线程调优、全局校对队列、音频 copy、下载加速、VideoToolbox 可选开关、CoreML/NPU 实测结论、验收清单 |
 | [`docs/V2-verification-daxuewuli.md`](docs/V2-verification-daxuewuli.md) | **V2 整批实战验证**：大学物理 9 集 / 5h03m / 45 块校对的完整数据、时间线、监测指标与踩坑 |
 | [`docs/V3-optimization.md`](docs/V3-optimization.md) | **V3 共同优化与公平基准方案**：Mac M4 + Linux Ultra 7 255HX 的 ASR 进程/线程配置、硬字幕 workers×x264 线程矩阵、跨平台同口径测量协议、V3 脚本规格与验收目标 |
+| [`docs/V3-plan.md`](docs/V3-plan.md) | **V3 执行计划与方案修订**：评估原方案的 8 处口径问题、分阶段验收清单与执行边界（先规划、再优化、后实测） |
+| [`bench-v3/linux/BENCH-V3-REPORT.md`](bench-v3/linux/BENCH-V3-REPORT.md) | **V3 Linux 实测报告（Ultra 7 255HX，2026-12-28）**：pilot → 完整 8 集结果、榜 A/榜 B、监控、抽帧、校验与 Mac 交接命令 |
+| [`scripts/benchmark-v3.py`](scripts/benchmark-v3.py) | **V3 跨平台基准脚本**（纯标准库）：`env / asr-pilot / burn-pilot / asr-full / burn-full / report`，`Popen + os.wait4` 计时与资源采样 |
 | [`docs/retrospective.md`](docs/retrospective.md) | **V1 项目复盘**：时间账、CPU/电源监测数据、GPU/NPU/VideoToolbox 对照实验数据、瓶颈排序 |
 | [`docs/raw-v2-research.md`](docs/raw-v2-research.md) | V2 调研原始记录（ORT profile、bench 脚本、证据文件路径、官方文档引用） |
 
@@ -116,3 +119,10 @@ lecture-video-pipeline/
 ## Linux 性能基准
 
 在 Linux 上复现同批视频并采集 V1/V2 耗时，见 [LINUX-BENCHMARK.md](./LINUX-BENCHMARK.md)，一键脚本为 `scripts/benchmark-linux.sh <视频目录> <输出目录>`。
+
+**V3（2026-12-28，Linux Ultra 7 255HX，同批 8 集 4h25m45s，`governor=performance`）**：跨平台脚本 `scripts/benchmark-v3.py`，完整结果见 [bench-v3/linux/BENCH-V3-REPORT.md](./bench-v3/linux/BENCH-V3-REPORT.md)。
+
+- ASR 最优 `3 workers × T=4`（2 次中位）：**107.52 s，148.31x，18.18 有效核**；榜 B 固定 `1 worker × T=4`：219.19 s，72.74x，6.88 有效核（快 2.04×，3 轮文本签名一致）。
+- 烧录最优 `1 worker × threads=10 × tune=stillimage × audio=copy`（3 次中位）：**739.68 s，21.56x，7.24 有效核，输出 440.03 MiB**；榜 B `1w × auto × off × aac160`：739.38 s，21.56x，573.90 MiB（体积 −23.3%，速度持平；未达原方案 <700 s 目标）。
+- 本地合计（ASR+烧录）：**847.20 s（14 分 07 秒）**，同口径榜 B 958.57 s（−11.6%）；旧 Linux V1 973.5 s（−13.0%）、V2 1042.0 s（−18.7%）为历史参照。旧 Mac 910 s 因输入/软件版本不同，不能直接比较；Mac V3 待运行同脚本后合并。
+- 所有 32 个完整烧录输出通过 H.264+AAC/时长校验（误差 0.0 s）；p01 抽 5 帧核对字幕正常；测试后已恢复 `powersave`。
