@@ -1,0 +1,2 @@
+label,run,workers,threads,tune,audio,episodes_count,duration_s,wall_s,user_s,sys_s,cpu_s,maxrss_kb,effective_cores,xRT,xRT_per_core,out_total_mb,max_duration_diff_s,valid_all,ok,notes,run_dir,samples,peak_load1,peak_load5
+ref-w1auto-off-aac160,1,1,auto,off,aac160,8,15944.638,669.216,5356.825,357.788,5714.613,654944,8.54,23.83,2.79,575.98,0.0,True,True,job_walls=p01:97.277;p04:90.392;p05:88.733;p07:91.158;p02:89.76;p06:79.995;p03:71.592;p08:60.307,bench-v3/macos/burn-full/ref-w1auto-off-aac160/run1,666,24.4,25.7

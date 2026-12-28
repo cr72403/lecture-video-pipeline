@@ -1,0 +1,88 @@
+{
+  "label": "opt-w2t4",
+  "workers": 2,
+  "threads": 4,
+  "runs": 2,
+  "consistency": {
+    "r2_vs_r1": {
+      "same": true,
+      "diff_episodes": []
+    }
+  },
+  "episodes": {
+    "p01": {
+      "duration_s": 2312.967
+    },
+    "p04": {
+      "duration_s": 2177.037
+    },
+    "p05": {
+      "duration_s": 2160.18
+    },
+    "p07": {
+      "duration_s": 2156.186
+    },
+    "p02": {
+      "duration_s": 2114.181
+    },
+    "p06": {
+      "duration_s": 1877.267
+    },
+    "p03": {
+      "duration_s": 1718.976
+    },
+    "p08": {
+      "duration_s": 1427.844
+    }
+  },
+  "rows": [
+    {
+      "label": "opt-w2t4",
+      "run": 1,
+      "workers": 2,
+      "threads": 4,
+      "episodes_count": 8,
+      "duration_s": 15944.638,
+      "wall_s": 188.253,
+      "user_s": 1524.254,
+      "sys_s": 6.143,
+      "cpu_s": 1530.397,
+      "maxrss_kb": 1328496,
+      "effective_cores": 8.13,
+      "xRT": 84.7,
+      "xRT_per_core": 10.418,
+      "segments_total": 2379,
+      "text_signature": "15284859f2b340be",
+      "ok": true,
+      "notes": "job_walls=p04:51.17;p01:53.669;p05:51.17;p07:51.384;p06:44.367;p02:49.426;p08:33.609;p03:38.832",
+      "run_dir": "bench-v3/macos/asr-full/opt-w2t4/run1",
+      "samples": 188,
+      "peak_load1": 13.8,
+      "peak_load5": 21.2
+    },
+    {
+      "label": "opt-w2t4",
+      "run": 2,
+      "workers": 2,
+      "threads": 4,
+      "episodes_count": 8,
+      "duration_s": 15944.638,
+      "wall_s": 193.56,
+      "user_s": 1573.861,
+      "sys_s": 5.436,
+      "cpu_s": 1579.297,
+      "maxrss_kb": 1344416,
+      "effective_cores": 8.16,
+      "xRT": 82.38,
+      "xRT_per_core": 10.095,
+      "segments_total": 2379,
+      "text_signature": "15284859f2b340be",
+      "ok": true,
+      "notes": "job_walls=p04:51.706;p01:55.118;p05:51.944;p07:51.876;p06:46.58;p02:51.173;p08:35.69;p03:39.986",
+      "run_dir": "bench-v3/macos/asr-full/opt-w2t4/run2",
+      "samples": 193,
+      "peak_load1": 13.2,
+      "peak_load5": 17.0
+    }
+  ]
+}

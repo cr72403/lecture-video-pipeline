@@ -1,0 +1,59 @@
+{
+  "label": "ref-w1t4",
+  "workers": 1,
+  "threads": 4,
+  "runs": 1,
+  "consistency": {},
+  "episodes": {
+    "p01": {
+      "duration_s": 2312.967
+    },
+    "p04": {
+      "duration_s": 2177.037
+    },
+    "p05": {
+      "duration_s": 2160.18
+    },
+    "p07": {
+      "duration_s": 2156.186
+    },
+    "p02": {
+      "duration_s": 2114.181
+    },
+    "p06": {
+      "duration_s": 1877.267
+    },
+    "p03": {
+      "duration_s": 1718.976
+    },
+    "p08": {
+      "duration_s": 1427.844
+    }
+  },
+  "rows": [
+    {
+      "label": "ref-w1t4",
+      "run": 1,
+      "workers": 1,
+      "threads": 4,
+      "episodes_count": 8,
+      "duration_s": 15944.638,
+      "wall_s": 239.794,
+      "user_s": 1046.495,
+      "sys_s": 1.974,
+      "cpu_s": 1048.469,
+      "maxrss_kb": 1294336,
+      "effective_cores": 4.37,
+      "xRT": 66.49,
+      "xRT_per_core": 15.216,
+      "segments_total": 2379,
+      "text_signature": "15284859f2b340be",
+      "ok": true,
+      "notes": "job_walls=p01:34.979;p04:32.363;p05:31.85;p07:32.571;p02:32.1;p06:28.255;p03:25.958;p08:21.714",
+      "run_dir": "bench-v3/macos/asr-full/ref-w1t4/run1",
+      "samples": 239,
+      "peak_load1": 13.6,
+      "peak_load5": 15.0
+    }
+  ]
+}

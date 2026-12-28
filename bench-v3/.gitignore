@@ -5,3 +5,9 @@ linux/pilot/burn/
 linux/pilot/quality/
 linux/burn-full/
 linux/asr-full/
+macos/cache/
+macos/pilot/asr/
+macos/pilot/burn/
+macos/pilot/quality/
+macos/burn-full/
+macos/asr-full/

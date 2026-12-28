@@ -1,0 +1,2 @@
+label,run,workers,threads,episodes_count,duration_s,wall_s,user_s,sys_s,cpu_s,maxrss_kb,effective_cores,xRT,xRT_per_core,segments_total,text_signature,ok,notes,run_dir,samples,peak_load1,peak_load5
+ref-w1t4,1,1,4,8,15944.638,239.794,1046.495,1.974,1048.469,1294336,4.37,66.49,15.216,2379,15284859f2b340be,True,job_walls=p01:34.979;p04:32.363;p05:31.85;p07:32.571;p02:32.1;p06:28.255;p03:25.958;p08:21.714,bench-v3/macos/asr-full/ref-w1t4/run1,239,13.6,15.0
